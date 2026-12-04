@@ -36,5 +36,6 @@
 /Task5_Ruby*.pdf
 /illustration*.mp4
 
-# Demo recorder
-/script/demo/node_modules
+# Local tooling and working notes
+/script/demo/
+/docs/pipeline/

@@ -47,26 +47,11 @@ PIXABAY_API_KEY=... bin/rails clips:fetch   # only to rebuild the clip pack
 
 On a slow CPU, render smaller trailers: `TRAILER_WIDTH=480 TRAILER_PRESET=superfast TRAILER_THREADS=1`.
 
-## Demo video
-
-`script/demo/record.mjs` drives the app with Playwright through the scenario required for the
-submission (regions, pagination, likes 0 → 0.5 → 5, seed change and return, trailers, gallery)
-like a person would (moving pointer, typing, wheel scrolling), checks every requirement on the
-page as it goes and prints a checklist. Output: `tmp/demo/reelhouse-demo.mp4` with the trailers' sound. It renders the
-trailers it plays before recording starts, so a slow server does not show up on video.
-
-```bash
-cd script/demo && npm install
-node record.mjs                                   # local server on :3000
-node record.mjs https://<your-app>.onrender.com   # deployed app
-node record.mjs --headed                          # also show the browser window
-```
-
 ## Deploy
 
-One Docker image (ffmpeg included) that listens on `$PORT`, so it runs on Railway or Render
-as is. Set `SECRET_KEY_BASE`. Render: New → Blueprint picks up `render.yaml`, which also sets
-the lighter trailer profile for the free plan's 0.1 CPU.
+Docker image with ffmpeg, listens on `$PORT`. On Render: New → Blueprint picks up
+`render.yaml` (generates `SECRET_KEY_BASE` and sets a lighter trailer profile for the free
+plan's 0.1 CPU).
 
 ## Credits
 
