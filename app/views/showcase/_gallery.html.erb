@@ -1,0 +1,4 @@
+<section class="gallery-view">
+  <%= render "gallery_cards", movies: %>
+  <%= gallery_batch_frame(showcase.with(page: showcase.page + 1)) %>
+</section>

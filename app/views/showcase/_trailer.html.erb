@@ -1,0 +1,8 @@
+<figure class="trailer" data-controller="trailer" data-trailer-src-value="<%= trailer_url_for(movie, :mp4) %>"
+        data-trailer-warm-on-visible-value="<%= local_assigns[:warm_on_visible] || false %>"
+        data-action="pointerenter->trailer#warm">
+  <img src="<%= trailer_url_for(movie, :jpg) %>" alt="<%= movie.title %>" loading="lazy" decoding="async"
+       data-trailer-target="poster" data-action="error->trailer#posterFailed">
+  <button type="button" class="play" data-action="trailer#play" aria-label="Play trailer">▶</button>
+  <span class="status" data-trailer-target="status"></span>
+</figure>

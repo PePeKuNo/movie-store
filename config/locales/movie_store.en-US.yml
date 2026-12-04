@@ -1,0 +1,826 @@
+en-US:
+  faker:
+    movie_store:
+      runtime_format: "%{h}h %{m}m"
+      person:
+        - "#{MovieStore.male_first_name} #{MovieStore.last_name}"
+        - "#{MovieStore.female_first_name} #{MovieStore.last_name}"
+      male_first_names: [James, Michael, Robert, John, David, William, Richard, Joseph, Thomas, Christopher, Daniel, Matthew, Anthony, Mark, Steven, Andrew, Joshua, Kevin, Brian, Ryan, Jacob, Nicholas, Tyler, Nathan, Samuel, Ethan, Benjamin, Jack, Luke, Owen, Henry, Lucas, Mason, Logan, Caleb, Isaac, Adam, Aaron, Ian, Cole, Dylan, Jake, Miles, Grant, Wesley, Spencer, Colin, Marcus, Elliot, Oscar, Leo, Max, Felix, Vincent, Simon, Damon, Russell, Chase, Bradley, Travis]
+      female_first_names: [Mary, Jennifer, Elizabeth, Sarah, Jessica, Emily, Emma, Olivia, Sophia, Ava, Isabella, Mia, Abigail, Madison, Chloe, Grace, Hannah, Natalie, Rachel, Megan, Lauren, Samantha, Victoria, Kate, Anna, Julia, Claire, Lucy, Audrey, Naomi, Zoe, Lily, Nora, Stella, Hazel, Violet, Ruby, Alice, Eva, Maya, Rose, Ellie, Paige, Brooke, Amber, Diana, Vanessa, Monica, Helen, Rebecca, Margot, Scarlett, Jenna, Kristen, Allison, Holly, Daisy, Molly, Tessa, Faith]
+      last_names: [Smith, Johnson, Williams, Brown, Jones, Miller, Davis, Wilson, Anderson, Taylor, Thomas, Moore, Martin, Jackson, Thompson, White, Harris, Clark, Lewis, Walker, Hall, Allen, Young, King, Wright, Scott, Green, Baker, Adams, Nelson, Hill, Campbell, Mitchell, Roberts, Carter, Phillips, Evans, Turner, Parker, Collins, Edwards, Stewart, Morris, Murphy, Cook, Rogers, Morgan, Cooper, Peterson, Reed, Bailey, Bell, Kelly, Howard, Ward, Cox, Richardson, Wood, Watson, Brooks, Bennett, Gray, Hughes, Price, Sanders, Myers, Long, Ross, Foster, Powell, Jenkins, Perry, Russell, Sullivan, Fisher, Hayes, Graham, Wallace, Hamilton, Ford, Marshall, Owens, McDonald, Harrison, Kennedy, Wells, Hudson, Lane, Holland, Fletcher, Reeves, Hart, Sutton, Lowe, Hale, Blake, Doyle, Quinn, Lawson, Shaw]
+      labels:
+        starring: "STARRING"
+        directed_by: "A FILM BY"
+        coming: "ONLY IN THEATERS"
+      genres:
+        action: Action
+        adventure: Adventure
+        comedy: Comedy
+        crime: Crime
+        drama: Drama
+        fantasy: Fantasy
+        horror: Horror
+        mystery: Mystery
+        romance: Romance
+        sci_fi: Sci-Fi
+        thriller: Thriller
+        war: War
+      title_patterns:
+        - "%{phrase}"
+        - "%{phrase}"
+        - "%{phrase}"
+        - "%{phrase}"
+        - "%{phrase}"
+        - "%{phrase}: %{subtitle}"
+        - "%{phrase}: %{subtitle}"
+        - "%{phrase} %{sequel}"
+        - "%{phrase} %{sequel}: %{subtitle}"
+      sequels: ["2", "II", "3", "III", "Part Two", "Reloaded", "Returns", "Forever", "Unleashed", "Resurrection"]
+      subtitles:
+        - The Last Stand
+        - Origins
+        - Day Zero
+        - Final Hour
+        - The Reckoning
+        - Rise of the Fallen
+        - Blood Ties
+        - No Way Back
+        - The Long Night
+        - Endgame
+        - Homecoming
+        - The Lost Chapter
+        - Point of No Return
+        - Second Chance
+        - Ashes and Smoke
+        - Legacy
+        - The Awakening
+        - Breaking Point
+        - Into the Fire
+        - Dead Reckoning
+        - First Light
+        - The Hunt
+        - Redemption
+        - Edge of Silence
+        - The Other Side
+        - Kingdom Come
+        - Last Rites
+        - The Deep End
+        - Paper Crowns
+        - Northern Lights
+      phrases:
+        action:
+          - Iron Verdict
+          - Bulletproof Sunday
+          - Kill Switch
+          - Steel Horizon
+          - Hard Target Zero
+          - The Expendable Hour
+          - Fast Lane to Nowhere
+          - Rogue Protocol
+          - Thunder Road Seven
+          - Black Ops Lullaby
+          - Overdrive
+          - Last Man Standing
+          - Gunmetal Grey
+          - The Extraction
+          - Red Line Express
+          - Shatterpoint
+          - No Second Shot
+          - Blast Radius
+          - The Getaway Driver
+          - Night Convoy
+          - Concrete Jungle
+          - Burn Notice Down
+          - Ricochet
+          - The Bodyguard Clause
+          - High Velocity
+        adventure:
+          - The Sapphire Compass
+          - Beyond the Salt Flats
+          - Kingdom of Sand
+          - The Map Thief
+          - Voyage of the Albatross
+          - Lost City of Varna
+          - The Last Expedition
+          - Treasure of the Drowned Bell
+          - Across the Black Sea
+          - The Mountain Keeper
+          - Wild River Run
+          - Secrets of the Jade Temple
+          - The Cartographer's Daughter
+          - North of Everything
+          - Island of a Thousand Lights
+          - The Iron Balloon
+          - Riders of the Red Canyon
+          - Where the Eagles Sleep
+          - The Golden Hour Pass
+          - Sky Pirates of Arden
+          - Jungle Fever Dream
+          - Shipwreck Summer
+          - The Forgotten Pass
+          - Children of the Volcano
+          - Atlas of Storms
+        comedy:
+          - My Neighbor the Llama
+          - Fast Carrot Plus
+          - Wedding Crashers Anonymous
+          - Dad Goes Viral
+          - The Accidental Mayor
+          - Totally Not a Spy
+          - Grandma's Gone Rogue
+          - Two Weeks in Vegas
+          - The Worst Best Man
+          - Office Party Apocalypse
+          - Lost in Laundry
+          - Mr. Pickles Saves Christmas
+          - Meet the Parentals
+          - Honey, I Sold the House
+          - Camping With Gary
+          - The Substitute Uncle
+          - Pizza Night Heist
+          - Bad Influencer
+          - Hot Tub Detective
+          - Overqualified
+          - The Great Bake Off-Road
+          - Nobody Invited Kevin
+          - Uncle Bob's Big Break
+          - Couch Potato Kingdom
+          - Retired and Dangerous
+        crime:
+          - Dirty Money Blues
+          - The Docklands Job
+          - Cold Case Avenue
+          - Gangland Sunset
+          - The Informant's Wife
+          - Brooklyn Undertow
+          - Blood on the Boardwalk
+          - The Ledger
+          - Smoke and Mirrors
+          - Ninth Precinct
+          - The Bagman
+          - Little Italy Nights
+          - Counterfeit Heaven
+          - The Laundromat Murders
+          - Bent Badge
+          - Midnight in Marseille
+          - The Fixer
+          - Ransom Season
+          - Low Tide Racket
+          - The Vault Under Fifth Street
+          - Snake Eyes
+          - Prohibition Kings
+          - City of Rats
+          - The Long Con
+          - Silent Partner
+        drama:
+          - The Weight of Winter
+          - Letters to Margaret
+          - A House on Willow Street
+          - Quiet Rooms
+          - The Lighthouse Keeper's Son
+          - Everything We Left Behind
+          - Small Town Hymns
+          - The Year of Falling Leaves
+          - Paper Boats
+          - Brothers of the Harvest
+          - The Second Violin
+          - Salt and Honey
+          - What the River Knows
+          - Ordinary Saints
+          - The Last Summer in Maine
+          - Borrowed Time
+          - A Song for Lucy
+          - The Mill Town
+          - Grace Under Pressure
+          - Fathers and Daughters
+          - The Unfinished Portrait
+          - Kitchen Table Talks
+          - Some Kind of Home
+          - The Night Shift
+          - Morning After Rain
+        fantasy:
+          - The Ember Crown
+          - Song of the Hollow King
+          - Dragonsworn
+          - The Witch of Greymoor
+          - Shadows of Eldoria
+          - The Seventh Rune
+          - Throne of Ash and Ivy
+          - The Moonlit Forest
+          - Heir of the Storm
+          - The Glass Sorcerer
+          - Realm of Whispers
+          - Blade of the Fae
+          - The Wandering Tower
+          - Oathbreaker
+          - Chronicles of Mirewood
+          - The Silver Stag
+          - Queen of Thorns
+          - The Last Alchemist
+          - Wyrmfire
+          - Gate of a Hundred Skies
+          - The Raven's Bargain
+          - Starfall Citadel
+          - The Owl Prince
+          - Bones of the Old Gods
+          - The Sunken Library
+        horror:
+          - The Hollow Room
+          - Don't Look Under
+          - Night of the Pale Crows
+          - The Basement Tapes
+          - Whisper House
+          - It Knocks Twice
+          - The Grinning Man
+          - Bloodmoon Hollow
+          - The Nursery
+          - Static
+          - Under the Floorboards
+          - The Ninth Guest
+          - Lights Out at Camp Eden
+          - The Possession of Clara Doyle
+          - Dead Air
+          - Sleepwalkers
+          - The Wailing Field
+          - Room 413
+          - Something in the Well
+          - The Hunger Below
+          - Mother Knows
+          - The Last Séance
+          - Crawlspace
+          - Teeth
+          - Do Not Disturb
+        mystery:
+          - The Vanishing at Blackwood
+          - Murder on the Night Ferry
+          - The Locked Study
+          - Who Killed Annabel Gray
+          - The Clockmaker's Secret
+          - A Body in the Orchard
+          - The Seventh Witness
+          - Fog Over Ashford
+          - The Missing Hour
+          - Death at the Opera House
+          - The Puzzle Box
+          - Inspector Hale Investigates
+          - The Silent Heiress
+          - Footsteps in the Attic
+          - The Riverside Affair
+          - A Study in Grey
+          - The Last Train to Whitby
+          - Poison Pen
+          - The Hidden Staircase
+          - The Mapmaker's Murder
+          - Shadows at Greenhill Manor
+          - The Twelfth Card
+          - The Unopened Letter
+          - Dead Man's Tide
+          - The Velvet Alibi
+        romance:
+          - Love in Lisbon
+          - The Summer We Met
+          - Second First Kiss
+          - Paris in the Rain
+          - Notes from the Heart
+          - The Wedding Planner's Mistake
+          - Coffee for Two
+          - Under the Lemon Trees
+          - Always Saturday
+          - The Proposal Season
+          - Dancing in Kitchens
+          - A Postcard from Rome
+          - Falling for Frankie
+          - Midnight in Montmartre
+          - Letters Never Sent
+          - The Bookshop on the Corner
+          - Sweet November Rain
+          - Just One More Night
+          - The Holiday Swap
+          - Harry, Again
+          - Starlight Serenade
+          - Lovers' Lane
+          - The Last Dance
+          - Two Tickets to Venice
+          - Crazy Little Thing
+        sci_fi:
+          - Quantum Drift
+          - The Andromeda Signal
+          - Neon Genesis Protocol
+          - Colony Eleven
+          - The Last Light Year
+          - Synthetic Dawn
+          - Echoes of Europa
+          - Gravity Well
+          - The Mars Directive
+          - Clone Season
+          - Event Horizon Blues
+          - Orbital
+          - The Memory Machine
+          - Starship Meridian
+          - Dark Matter Rising
+          - Signal Lost
+          - Code of the Machine
+          - Terminal Velocity
+          - The Ninth Planet
+          - Biome
+          - Parallax
+          - Ghost in the Grid
+          - Titan Station
+          - Hyperion Falls
+          - Zero Gravity Hearts
+        thriller:
+          - The Silent Witness
+          - Cold Pursuit
+          - Dead Drop
+          - The Night Caller
+          - Blind Spot
+          - Pressure Point
+          - The Last Passenger
+          - Eyes in the Dark
+          - Safe House
+          - Double Exposure
+          - The Stranger Next Door
+          - Burn After Midnight
+          - Panic Room Nine
+          - The Ninth Floor
+          - Zero Hour
+          - Vanishing Point
+          - Trust No One
+          - The Insider
+          - Black Ice
+          - Breakdown Lane
+          - The Hostage
+          - Countdown
+          - The Witness Protection
+          - Missing in Prague
+          - One Way Ticket
+        war:
+          - The Last Battalion
+          - Beyond Enemy Lines
+          - Frontline Winter
+          - Iron Rain
+          - The Siege of Harrow
+          - Operation Nightingale
+          - Bridge at Dawn
+          - Soldiers of the Forgotten Front
+          - Trenches
+          - The Long March Home
+          - Red Sky Over Kursk
+          - Brothers in Arms
+          - No Man's Land
+          - Echo Company
+          - The Ninth Regiment
+          - Hold the Line
+          - Silent Night, Burning Sky
+          - Heroes of the Black Sea
+          - Flight of the Phoenix Squadron
+          - The Pilot's Promise
+          - Steel Rain
+          - Sands of Tobruk
+          - Last Train from Warsaw
+          - Code Name Sparrow
+          - Fields of Poppies
+      plots:
+        action:
+          hook:
+            - "A former special forces operative is pulled back into the game when her daughter is kidnapped in broad daylight."
+            - "When a routine prisoner transfer goes wrong, a rookie cop becomes the only thing standing between a crime lord and freedom."
+            - "A getaway driver with a perfect record takes one last job that turns out to be a setup."
+            - "An off-duty firefighter is trapped in a skyscraper seized by armed mercenaries."
+            - "Two rival bounty hunters are forced to work together to catch the most wanted man in America."
+            - "A disgraced bodyguard gets a second chance protecting a witness half the city wants dead."
+          twist:
+            - "With every exit sealed and the clock running out, there is one night to bring everyone home."
+            - "But the people giving the orders may be the most dangerous enemy of all."
+            - "The only way out is straight through the people they trusted most."
+            - "Every move leads closer to a truth someone is willing to kill to keep buried."
+            - "Now the hunter has become the hunted."
+            - "And this time, there is no backup coming."
+        adventure:
+          hook:
+            - "A young cartographer discovers that her late grandfather's map leads to a city that officially never existed."
+            - "Three strangers answer the same mysterious newspaper ad and find themselves aboard a ship bound for uncharted waters."
+            - "A washed-up treasure hunter gets one last chance to find the legendary emerald of the Andes."
+            - "When a storm strands a school trip on a remote island, the kids discover they are not alone."
+            - "A retired pilot and his estranged son fly across the desert to rescue a stranded expedition."
+            - "An orphan stows away on a hot-air balloon and drifts into a land of forgotten legends."
+          twist:
+            - "To get home, they will have to cross mountains no one has crossed in a hundred years."
+            - "But a rival crew is only one step behind, and they don't play fair."
+            - "What they find there will change everything they believed about the world."
+            - "The journey tests their courage, their friendship and their luck."
+            - "Every clue leads deeper into danger, and further from the way back."
+            - "The real treasure, it turns out, is far stranger than gold."
+        comedy:
+          hook:
+            - "A strait-laced accountant accidentally becomes the most famous influencer in the country overnight."
+            - "Two divorced parents pretend to still be married to survive a weekend with their very traditional in-laws."
+            - "A small-town mayor promises a world record to save the local festival and has no idea how to deliver."
+            - "A retired grandmother joins a heist crew to get her stolen garden gnome back."
+            - "An overprotective dad follows his daughter on her first trip abroad, in disguise."
+            - "A clumsy substitute teacher is mistaken for an undercover spy."
+          twist:
+            - "What could possibly go wrong? Absolutely everything."
+            - "The lies pile up faster than anyone can keep track of them."
+            - "Soon the whole town is involved, and nobody is telling the truth."
+            - "It's a disaster. A glorious, hilarious disaster."
+            - "And the only person who can fix it is the one who started it."
+            - "It will be the longest week of their lives."
+        crime:
+          hook:
+            - "A veteran detective reopens a twenty-year-old murder case after a new body turns up with the same signature."
+            - "The wife of a mob accountant becomes an FBI informant to save her children."
+            - "A struggling dockworker stumbles onto a smuggling ring run by the people who pay his wages."
+            - "Four friends plan the perfect bank job in a city where the police are on the payroll."
+            - "A young lawyer defends a man everyone believes is guilty, including herself."
+            - "When a shipment of counterfeit money vanishes, two rival families blame each other."
+          twist:
+            - "In a city built on secrets, trust is the most expensive thing you can buy."
+            - "Every answer leads deeper into a conspiracy that reaches the very top."
+            - "The line between the cops and the criminals is about to disappear."
+            - "One mistake could cost them everything they have."
+            - "And the war on the streets is only beginning."
+            - "Someone is lying, and the price of the truth is blood."
+        drama:
+          hook:
+            - "After years apart, a mother and daughter are forced to reunite when tragedy strikes their family."
+            - "A widowed farmer struggles to keep his land while raising three children on his own."
+            - "A celebrated violinist loses her hearing on the eve of the most important concert of her life."
+            - "Two brothers return to their hometown to sell the house they grew up in."
+            - "A teacher in a small mining town tries to give her students a future the town cannot."
+            - "A night-shift nurse forms an unlikely friendship with a patient nobody visits."
+          twist:
+            - "Old secrets resurface, tearing them apart just when they need each other most."
+            - "Now they must find the courage to forgive before it's too late."
+            - "What begins as a duty becomes the story of a lifetime."
+            - "Some wounds heal. Others teach you how to live."
+            - "It is a quiet, moving story about what we owe the people we love."
+            - "Together they learn that home is not a place, but a choice."
+        fantasy:
+          hook:
+            - "A stable boy discovers he is the last heir of a dragon-riding dynasty."
+            - "A witch exiled from her coven must return to save the village that cast her out."
+            - "When the moon stops rising, a young thief is hired to steal it back."
+            - "A scholar finds a book whose pages write themselves, and they are describing her future."
+            - "The youngest daughter of a fallen king makes a bargain with a creature of the forest."
+            - "An apprentice alchemist accidentally opens a gate between the living world and the realm of spirits."
+          twist:
+            - "But every spell has a price, and this one is coming due."
+            - "An ancient evil is stirring, and the old alliances are already broken."
+            - "Saving the kingdom means becoming the very thing everyone fears."
+            - "The prophecy never said who would survive."
+            - "Magic is waking up, and it remembers everything."
+            - "The journey will cost the one thing that can never be replaced."
+        horror:
+          hook:
+            - "A family moves into a beautiful old farmhouse and finds a locked room that wasn't on the plans."
+            - "Six friends rent a cabin for the weekend, ignoring the warnings of the locals."
+            - "A night-shift radio host starts receiving calls from listeners who died years ago."
+            - "A nurse takes a job caring for a bedridden old woman who never seems to sleep."
+            - "After a seance goes wrong, a group of college students start seeing the same smiling man."
+            - "A young couple buys a baby monitor at a yard sale and hears a voice that isn't theirs."
+          twist:
+            - "Something has been waiting for them. And it is very hungry."
+            - "By the time they realize the truth, there is nowhere left to run."
+            - "Every night it gets a little closer."
+            - "The house wants them to stay. Forever."
+            - "Some things should never be invited in."
+            - "And whatever it is, it knows their names."
+        mystery:
+          hook:
+            - "A famous novelist is found dead in a locked study, and all seven guests had a reason to kill him."
+            - "An amateur sleuth investigates the disappearance of her neighbor in a quiet seaside village."
+            - "A train is stopped by snow in the mountains, and one of its passengers never wakes up."
+            - "An insurance investigator is sent to check a simple claim on an old manor house."
+            - "A retired inspector receives a letter from a woman who died forty years ago."
+            - "When a priceless painting is replaced by a perfect copy, only one person noticed."
+          twist:
+            - "Every clue points somewhere new, and everyone has something to hide."
+            - "The answer lies in a past that someone is desperate to keep buried."
+            - "Before the night is over, there will be another victim."
+            - "The truth is stranger than anyone could have imagined."
+            - "Nothing about this case is what it seems."
+            - "Solving it means thinking like the killer."
+        romance:
+          hook:
+            - "A wedding planner who doesn't believe in love falls for the best man of her biggest client."
+            - "Two rival bakers on the same street are forced to share a kitchen for one summer."
+            - "A travel writer and a grumpy local guide spend a week lost in the Italian countryside."
+            - "Strangers who swapped homes for the holidays start writing letters to each other."
+            - "A bookseller and a musician meet every Saturday at the same café, without ever learning each other's names."
+            - "Years after their breakup, two former sweethearts meet again at a friend's wedding."
+          twist:
+            - "Sometimes the right person arrives at exactly the wrong time."
+            - "Falling in love was never part of the plan."
+            - "Now they have one summer to decide what really matters."
+            - "Their story proves that some hearts are worth the wait."
+            - "It's funny, tender and full of second chances."
+            - "But love, as always, has its own plans."
+        sci_fi:
+          hook:
+            - "The crew of a deep-space mining ship wakes from cryosleep to find they have been asleep for three hundred years."
+            - "A programmer discovers that the AI she built has been quietly rewriting the news."
+            - "When a signal arrives from a star that died a million years ago, humanity sends a team to answer."
+            - "A colony on Mars loses contact with Earth, and then the oxygen recycler starts failing."
+            - "A detective in a future megacity investigates a murder committed by someone who doesn't exist."
+            - "A scientist builds a machine that can record memories, and someone steals his."
+          twist:
+            - "The future of the human race depends on what they do next."
+            - "The truth is far bigger, and far more dangerous, than anyone expected."
+            - "Out here, the smallest mistake can be the last one."
+            - "Whoever controls the past controls everything."
+            - "And they are not as alone as they thought."
+            - "The machines have been waiting for this moment."
+        thriller:
+          hook:
+            - "A woman wakes up in a hotel room in a foreign city with no memory and a stranger's passport."
+            - "A journalist receives a flash drive that could bring down the most powerful company in the country."
+            - "A night-shift security guard witnesses a murder on camera, but the footage keeps disappearing."
+            - "After a plane crash, the only survivor realizes the accident was planned."
+            - "A father receives a phone call: do exactly as you're told, or never see your son again."
+            - "A witness in a high-profile trial goes into hiding in a small mountain town."
+          twist:
+            - "There are 24 hours left to uncover the truth."
+            - "Now everyone is a target, and no one can be trusted."
+            - "The closer the truth gets, the more dangerous it becomes."
+            - "Someone is always one step ahead."
+            - "Nobody is who they claim to be."
+            - "The game has rules, and breaking them means death."
+        war:
+          hook:
+            - "In the winter of 1944, a small unit is ordered to hold a bridge at any cost."
+            - "A young pilot flies her first mission over enemy territory and is shot down behind the lines."
+            - "Two brothers enlist in the same regiment and end up on opposite sides of a desperate battle."
+            - "A field medic refuses to carry a weapon but goes where no soldier dares to go."
+            - "A radio operator intercepts a message that could change the course of the war."
+            - "A group of strangers smuggle children out of an occupied city under the nose of the enemy."
+          twist:
+            - "Outnumbered and running out of time, they fight for the only thing left: each other."
+            - "Getting home will take more courage than the war itself."
+            - "History will remember what they did, if anyone survives to tell it."
+            - "In the chaos of battle, heroes are made in a single moment."
+            - "The price of freedom has never been higher."
+            - "No one will be left behind."
+      taglines:
+        action:
+          - "One man. One mission. No rules."
+          - "Justice has a new address."
+          - "The clock is ticking."
+          - "Some fights choose you."
+          - "Payback is coming."
+          - "Faster. Harder. Louder."
+          - "He never misses twice."
+          - "Survive the ride."
+        adventure:
+          - "The world is bigger than you think."
+          - "Every map leads somewhere."
+          - "Adventure has a price."
+          - "Beyond the edge of the map."
+          - "The journey of a lifetime."
+          - "Find the legend. Or become one."
+          - "Fortune favors the bold."
+          - "Some treasures are worth everything."
+        comedy:
+          - "What could possibly go wrong?"
+          - "Family. You can't live with them."
+          - "Worst idea ever. Best weekend ever."
+          - "This time it's personal. Sort of."
+          - "Laugh now. Regret later."
+          - "Nobody saw this coming. Especially him."
+          - "It's not a plan. It's a lifestyle."
+          - "Based on a mostly true story."
+        crime:
+          - "Everybody has a price."
+          - "Crime pays. Until it doesn't."
+          - "Trust is a dangerous game."
+          - "The city never forgets."
+          - "One last job."
+          - "Every family has its secrets."
+          - "The truth is buried deep."
+          - "Loyalty is bought in blood."
+        drama:
+          - "Some stories stay with you forever."
+          - "Home is where the heart breaks."
+          - "Every life is a story worth telling."
+          - "It's never too late to begin again."
+          - "Love. Loss. And everything between."
+          - "The hardest goodbye."
+          - "A story of family and forgiveness."
+          - "Sometimes the quietest moments say the most."
+        fantasy:
+          - "Magic always has a price."
+          - "A kingdom will fall. A legend will rise."
+          - "Destiny awaits."
+          - "Not all who wander are lost."
+          - "The prophecy has begun."
+          - "Believe in the impossible."
+          - "Old magic never dies."
+          - "Every crown has a curse."
+        horror:
+          - "Don't turn off the lights."
+          - "Some doors should stay closed."
+          - "It knows your name."
+          - "You will never sleep again."
+          - "The dead don't rest."
+          - "Fear has a new face."
+          - "Something is listening."
+          - "Nobody leaves the house."
+        mystery:
+          - "Everyone is a suspect."
+          - "The truth is hiding in plain sight."
+          - "One body. Seven lies."
+          - "Nothing is what it seems."
+          - "Every clue leads deeper."
+          - "Someone in this room is lying."
+          - "The past never stays buried."
+          - "Solve it before it solves you."
+        romance:
+          - "Love finds a way."
+          - "Some hearts are worth the wait."
+          - "One summer. One love. One chance."
+          - "Fall in love all over again."
+          - "Two hearts. One city."
+          - "Love is never on schedule."
+          - "Sometimes love is right next door."
+          - "Their story was written in the stars."
+        sci_fi:
+          - "The future is now."
+          - "In space, no one can save you."
+          - "Humanity's last hope."
+          - "The signal was only the beginning."
+          - "Tomorrow is already here."
+          - "We are not alone."
+          - "Beyond the stars lies the truth."
+          - "The machines are waking up."
+        thriller:
+          - "Trust no one."
+          - "Run. Hide. Survive."
+          - "Every secret has a price."
+          - "The truth will kill you."
+          - "Someone is always watching."
+          - "24 hours to find the truth."
+          - "Nowhere is safe."
+          - "The game has already begun."
+        war:
+          - "No one gets left behind."
+          - "Courage is contagious."
+          - "Some heroes never come home."
+          - "Brothers until the end."
+          - "In war, there are no winners."
+          - "Hold the line. Whatever it takes."
+          - "History will remember."
+          - "The bravest stand together."
+      teasers:
+        - "THIS FALL"
+        - "THIS SUMMER"
+        - "THIS WINTER"
+        - "THIS SPRING"
+        - "THIS CHRISTMAS"
+        - "COMING SOON"
+        - "NEXT MAY"
+        - "ONE NIGHT ONLY"
+        - "FROM THE PRODUCERS OF NIGHT CONVOY"
+        - "BASED ON A TRUE STORY"
+        - "THE EVENT OF THE YEAR"
+        - "IN A WORLD ON THE EDGE"
+        - "ONE CHOICE WILL CHANGE EVERYTHING"
+        - "THIS HOLIDAY SEASON"
+        - "FROM THE STUDIO THAT BROUGHT YOU STEEL HORIZON"
+        - "THE STORY THEY TRIED TO BURY"
+        - "EVERY LEGEND HAS A BEGINNING"
+        - "NOTHING WILL PREPARE YOU"
+        - "THIS AUGUST"
+        - "THIS OCTOBER"
+      presents:
+        - "%{studio} PRESENTS"
+        - "%{studio} PRESENTS"
+        - "%{studio} PICTURES PRESENTS"
+        - "A %{studio} PRODUCTION"
+        - "IN ASSOCIATION WITH %{studio}"
+      studios:
+        - IRONWOOD
+        - SILVER LAKE
+        - BLUE HARBOR
+        - NORTHSTAR
+        - REDLINE
+        - GOLDEN MESA
+        - FOURTH WALL
+        - BLACK ORCHID
+        - HIGHLAND
+        - PARAGON
+        - LONE PINE
+        - MONOLITH
+        - SUNSET BOULEVARD
+        - CRIMSON GATE
+        - OLD TOWN
+        - WIDE ANGLE
+        - HALCYON
+        - STARLING
+        - BRASS LANTERN
+        - CEDAR & STONE
+      outlets:
+        - The Daily Reel
+        - Film Weekly
+        - Screen Ledger
+        - Cinema Chronicle
+        - The Projector
+        - Midnight Matinee
+        - Box Office Beat
+        - The Silver Screen Review
+        - Popcorn Critic
+        - Reel Talk Magazine
+        - The Frame
+        - Movie Mirror
+        - Celluloid Times
+        - Indie Wire Report
+        - Cut to Black
+        - Rolling Credits
+        - The Film Desk
+        - Big Picture Journal
+        - Coastline Cinema Club
+        - Final Cut Quarterly
+      review:
+        positive:
+          opening:
+            - "%{title} is the rare film that earns every minute of its running time."
+            - "From its very first scene, %{title} grabs you and refuses to let go."
+            - "%{director} has made something genuinely special with %{title}."
+            - "I walked into %{title} with low expectations and walked out a believer."
+            - "%{title} is the best surprise of the season."
+            - "Confident, gorgeous and alive, %{title} is a triumph."
+            - "Few films this year feel as complete as %{title}."
+            - "%{title} reminds you why we still go to the movies."
+          body:
+            - "%{actor} delivers a career-best performance, all quiet grief and sudden fire."
+            - "The cinematography is stunning, and the score lingers long after the credits."
+            - "Every supporting role is cast to perfection, but %{actor} owns the screen."
+            - "%{director} balances spectacle and intimacy with remarkable ease."
+            - "The script is sharp, funny when it needs to be and devastating when it counts."
+            - "The pacing is relentless, yet the film never forgets its characters."
+            - "There is a scene in the final act that I am still thinking about."
+            - "%{actor} and the ensemble share a chemistry you simply cannot fake."
+          verdict:
+            - "Go see it on the biggest screen you can find."
+            - "An instant classic."
+            - "Easily one of the best films of the year."
+            - "Absolutely unmissable."
+            - "Bring tissues. And friends."
+            - "This one deserves every award it gets."
+            - "Pure cinema."
+            - "Highly recommended."
+        mixed:
+          opening:
+            - "%{title} has big ambitions and only some of them land."
+            - "There is a great film buried somewhere inside %{title}."
+            - "%{title} is uneven, but rarely dull."
+            - "%{director} clearly had a vision for %{title}; it just doesn't always come through."
+            - "%{title} starts strong before losing its way in the second hour."
+            - "I admired %{title} more than I enjoyed it."
+            - "%{title} is a handsome film with a muddled heart."
+            - "Half of %{title} works beautifully. The other half is a puzzle."
+          body:
+            - "%{actor} is excellent, but the script gives them too little to work with."
+            - "The visuals are striking, though the dialogue often feels borrowed."
+            - "The middle act drags, and a subplot or two could have been cut."
+            - "%{actor} does what they can with a thinly written role."
+            - "The tone swings wildly between earnest and silly."
+            - "Some set pieces are thrilling; others feel like filler."
+            - "The ending is bold, even if the road there is bumpy."
+            - "It is never boring, but it is rarely surprising."
+          verdict:
+            - "Worth a watch on a slow weekend."
+            - "Wait for streaming."
+            - "Flawed but interesting."
+            - "Fans of the genre will find enough to enjoy."
+            - "A mixed bag with a few shining moments."
+            - "Not bad, not great."
+            - "Close, but not quite."
+            - "Your mileage may vary."
+        negative:
+          opening:
+            - "%{title} is a long, loud and strangely empty experience."
+            - "It is hard to tell who %{title} was made for."
+            - "%{title} squanders a promising premise almost immediately."
+            - "%{director} seems to have lost interest in %{title} halfway through."
+            - "Nothing in %{title} feels earned."
+            - "%{title} confuses noise for excitement."
+            - "I checked my watch three times during %{title}."
+            - "%{title} is a mess, and not the fun kind."
+          body:
+            - "Even %{actor} cannot rescue dialogue this clumsy."
+            - "The plot holes are wide enough to drive a truck through."
+            - "The editing is so choppy that some scenes barely make sense."
+            - "%{actor} looks as lost as the audience."
+            - "Every twist is telegraphed from a mile away."
+            - "The jokes fall flat and the drama feels forced."
+            - "The effects look unfinished and the score never stops shouting."
+            - "Characters make decisions no human being would ever make."
+          verdict:
+            - "Skip it."
+            - "Save your money."
+            - "A disappointment from start to finish."
+            - "Best forgotten."
+            - "Not even worth a rainy afternoon."
+            - "One to avoid."
+            - "A missed opportunity."
+            - "Painful."

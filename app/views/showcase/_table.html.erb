@@ -1,0 +1,46 @@
+<section class="table-view">
+  <table class="movies">
+    <thead>
+      <tr><th class="num">#</th><th>Title</th><th>Actors</th><th>Year</th><th>Genre</th></tr>
+    </thead>
+    <% movies.each do |movie| %>
+      <tbody class="movie" data-controller="expand" data-expand-open-class="is-open">
+        <tr class="summary" tabindex="0"
+            data-action="click->expand#toggle keydown.enter->expand#toggle">
+          <td class="num"><span class="chevron">›</span><%= movie.index %></td>
+          <td class="title"><%= movie.title %></td>
+          <td class="actors"><%= movie.actors.join(", ") %></td>
+          <td class="year"><%= movie.year %></td>
+          <td><span class="genre genre-<%= movie.genre_id %>"><%= movie.genre %></span></td>
+        </tr>
+        <tr class="details" hidden data-expand-target="details">
+          <td colspan="5">
+            <div class="details-grid">
+              <%= render "trailer", movie:, warm_on_visible: true %>
+              <div class="details-body">
+                <p class="tagline">“<%= movie.tagline %>”</p>
+                <p class="plot"><%= movie.plot %></p>
+                <dl class="facts">
+                  <div><dt>Director</dt><dd><%= movie.director %></dd></div>
+                  <div><dt>Runtime</dt><dd><%= movie.runtime %></dd></div>
+                  <div><dt>Likes</dt><dd class="likes">♥ <%= movie.likes %></dd></div>
+                </dl>
+                <%= render "reviews", movie: %>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    <% end %>
+  </table>
+  <nav class="pager">
+    <%= link_to "← Prev", root_path(showcase.to_query(page: showcase.page - 1)), class: "btn" if showcase.page > 1 %>
+    <% ([ showcase.page - 2, 1 ].max..showcase.page + 2).each do |n| %>
+      <%= link_to n, root_path(showcase.to_query(page: n)), class: [ "page-link", ("is-current" if n == showcase.page) ],
+                  aria: { current: ("page" if n == showcase.page) } %>
+    <% end %>
+    <%= link_to "Next →", root_path(showcase.to_query(page: showcase.page + 1)), class: "btn" %>
+    <%= link_to "⇩ Export trailers (ZIP)", export_path(showcase.to_query.except(:view)), class: "btn btn-ghost",
+                data: { turbo: false } %>
+  </nav>
+</section>

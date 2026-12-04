@@ -1,0 +1,10 @@
+<% if turbo_frame_request_id.to_s.start_with?("batch-") %>
+  <%= render "gallery_batch", movies: @movies, showcase: @params %>
+<% else %>
+  <% unless turbo_frame_request? %>
+    <%= render "toolbar", showcase: @params %>
+  <% end %>
+  <%= turbo_frame_tag "results", data: { turbo_action: "advance" }, class: "results" do %>
+    <%= render @params.view, movies: @movies, showcase: @params %>
+  <% end %>
+<% end %>

@@ -1,0 +1,84 @@
+# Per-genre look and sound of a trailer. Keys are the genre ids from movie_store genres.
+# grades: names of TrailerRecipe::GRADES; transitions: ffmpeg xfade names;
+# fonts: files in vendor/fonts; music: Soundtrack moods.
+defaults: &defaults
+  transitions: [fade, fadeblack, smoothleft, smoothright, circleopen, slideleft, wipeleft, radial, hblur, zoomin, fadewhite]
+  title_animations: [fade_up, slow_fade, typewriter, drop_in, flicker, glitch, slide_left, converge]
+action:
+  <<: *defaults
+  tags: [car, road, city_night, fire, explosion, running, helicopter, aerial_city, smoke]
+  grades: [teal_orange, punchy, cold_steel, bleach]
+  fonts: [Oswald-Bold.ttf, RussoOne-Regular.ttf, Unbounded-Bold.ttf]
+  music: { mood: epic, scale: minor, bpm: [120, 140] }
+adventure:
+  <<: *defaults
+  tags: [mountains, desert, ocean, forest, waterfall, helicopter, sunset, castle]
+  grades: [golden, teal_orange, vivid, warm_film]
+  fonts: [PlayfairDisplay-Bold.ttf, Oswald-Bold.ttf, Lora-Bold.ttf]
+  music: { mood: epic, scale: dorian, bpm: [100, 120] }
+comedy:
+  <<: *defaults
+  tags: [party, beach, people, crowd, sunset, flowers, car, city_night]
+  grades: [vivid, pastel, warm_film]
+  fonts: [Comfortaa-Bold.ttf, Unbounded-Bold.ttf, Montserrat-Black.ttf]
+  music: { mood: playful, scale: major, bpm: [118, 132] }
+  title_animations: [drop_in, fade_up, typewriter, slide_left]
+crime:
+  <<: *defaults
+  tags: [city_night, rain, neon, car, smoke, crowd, people, train]
+  grades: [noir, cold_steel, sodium, bleach]
+  fonts: [Oswald-Bold.ttf, PlayfairDisplay-Bold.ttf, Montserrat-Black.ttf]
+  music: { mood: tense, scale: minor, bpm: [90, 110] }
+drama:
+  <<: *defaults
+  tags: [rain, people, sunset, train, snow, flowers, ocean, couple]
+  grades: [warm_film, faded, muted, golden]
+  fonts: [PlayfairDisplay-Bold.ttf, Lora-Bold.ttf, Montserrat-Black.ttf]
+  music: { mood: tender, scale: minor, bpm: [70, 86] }
+  title_animations: [slow_fade, fade_up, converge, typewriter]
+fantasy:
+  <<: *defaults
+  tags: [forest, fog, castle, waterfall, mountains, fire, candle, snow]
+  grades: [mystic, golden, cold_steel, vivid]
+  fonts: [Lora-Bold.ttf, PlayfairDisplay-Bold.ttf, Unbounded-Bold.ttf]
+  music: { mood: epic, scale: dorian, bpm: [84, 100] }
+horror:
+  <<: *defaults
+  tags: [abandoned, fog, candle, forest, storm, smoke, rain, snow]
+  grades: [sickly, noir, desaturated_red, cold_steel]
+  fonts: [Oswald-Bold.ttf, RussoOne-Regular.ttf, PlayfairDisplay-Bold.ttf]
+  music: { mood: dread, scale: phrygian, bpm: [60, 76] }
+  title_colors: ["0xE8E2D6", "0xD8352A", "0xB9C7B0"]
+  title_animations: [flicker, glitch, slow_fade, converge]
+mystery:
+  <<: *defaults
+  tags: [fog, rain, abandoned, train, candle, city_night, castle, people]
+  grades: [faded, noir, cold_steel, muted]
+  fonts: [PlayfairDisplay-Bold.ttf, Lora-Bold.ttf, Oswald-Bold.ttf]
+  music: { mood: tense, scale: minor, bpm: [76, 92] }
+romance:
+  <<: *defaults
+  tags: [couple, sunset, beach, flowers, city_night, rain, snow, party]
+  grades: [pastel, golden, warm_film, faded]
+  fonts: [PlayfairDisplay-Bold.ttf, Comfortaa-Bold.ttf, Lora-Bold.ttf]
+  music: { mood: tender, scale: major, bpm: [72, 90] }
+  title_animations: [slow_fade, fade_up, converge, typewriter]
+sci_fi:
+  <<: *defaults
+  tags: [space, technology, neon, aerial_city, city_night, storm, helicopter, smoke]
+  grades: [cold_steel, neon_cyan, teal_orange, bleach]
+  fonts: [Unbounded-Bold.ttf, RussoOne-Regular.ttf, Oswald-Bold.ttf]
+  music: { mood: pulse, scale: minor, bpm: [100, 124] }
+  title_animations: [glitch, converge, typewriter, fade_up]
+thriller:
+  <<: *defaults
+  tags: [city_night, rain, running, car, abandoned, neon, train, people]
+  grades: [cold_steel, noir, sodium, bleach]
+  fonts: [Oswald-Bold.ttf, Montserrat-Black.ttf, RussoOne-Regular.ttf]
+  music: { mood: tense, scale: minor, bpm: [96, 116] }
+war:
+  <<: *defaults
+  tags: [smoke, fire, explosion, soldier, storm, helicopter, snow, mountains]
+  grades: [bleach, desaturated_red, muted, cold_steel]
+  fonts: [Oswald-Bold.ttf, PlayfairDisplay-Bold.ttf, RussoOne-Regular.ttf]
+  music: { mood: epic, scale: minor, bpm: [70, 90] }

@@ -2,27 +2,21 @@
 # check=error=true
 
 # This Dockerfile is designed for production, not development. Use with Kamal or build'n'run by hand:
-# docker build -t movie_store .
-# docker run -d -p 80:80 -e RAILS_MASTER_KEY=<value from config/master.key> --name movie_store movie_store
+# docker build -t movie_showcase .
+# docker run -d -p 80:80 -e RAILS_MASTER_KEY=<value from config/master.key> --name movie_showcase movie_showcase
 
 # For a containerized dev environment, see Dev Containers: https://guides.rubyonrails.org/getting_started_with_devcontainer.html
 
 # Make sure RUBY_VERSION matches the Ruby version in .ruby-version
-ARG RUBY_VERSION=3.3.6
+ARG RUBY_VERSION=4.0.10
 FROM docker.io/library/ruby:$RUBY_VERSION-slim AS base
-
-# The app renders trailers with ffmpeg (posters synchronously, videos in the
-# background) and needs ffprobe next to it.
-RUN apt-get update -qq && \
-    apt-get install --no-install-recommends -y ffmpeg && \
-    rm -rf /var/lib/apt/lists/*
 
 # Rails app lives here
 WORKDIR /rails
 
 # Install base packages
 RUN apt-get update -qq && \
-    apt-get install --no-install-recommends -y curl libjemalloc2 && \
+    apt-get install --no-install-recommends -y curl libjemalloc2 ffmpeg && \
     ln -s /usr/lib/$(uname -m)-linux-gnu/libjemalloc.so.2 /usr/local/lib/libjemalloc.so && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
@@ -57,11 +51,6 @@ COPY . .
 # -j 1 disable parallel compilation to avoid a QEMU bug: https://github.com/rails/bootsnap/issues/495
 RUN bundle exec bootsnap precompile -j 1 app/ lib/
 
-# Adjust binfiles to be executable on Linux
-RUN chmod +x bin/* && \
-    sed -i "s/\r$//g" bin/* && \
-    sed -i 's/ruby\.exe$/ruby/' bin/*
-
 # Precompiling assets for production without requiring secret RAILS_MASTER_KEY
 RUN SECRET_KEY_BASE_DUMMY=1 ./bin/rails assets:precompile
 
@@ -83,8 +72,7 @@ COPY --chown=rails:rails --from=build /rails /rails
 # Entrypoint prepares the database.
 ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 
-# Start server via Thruster by default, this can be overwritten at runtime.
-# Thruster's own HTTP_PORT defaults to 80, but Railway forwards traffic to the
-# port it injects as $PORT, so listen on exactly that port.
+# Start server via Thruster by default, this can be overwritten at runtime
 EXPOSE 80
+# Railway and Render send traffic to the port they put in $PORT; Thruster defaults to 80.
 CMD ["sh", "-c", "HTTP_PORT=${PORT:-80} exec ./bin/thrust ./bin/rails server"]

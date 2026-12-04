@@ -1,0 +1,45 @@
+<header class="masthead">
+  <div class="brand">
+    <span class="brand-mark">▶</span>
+    <span class="brand-name">Reel<em>house</em></span>
+    <span class="brand-sub">movie store showcase</span>
+  </div>
+  <%= form_with url: root_path, method: :get, class: "toolbar",
+        data: { controller: "toolbar", turbo_frame: "results", turbo_action: "advance",
+                action: "input->toolbar#queue change->toolbar#queue" } do |f| %>
+    <label class="field">
+      <span>Region</span>
+      <%= f.select :region, Region.all.map { [ it.label, it.code ] }, selected: showcase.region %>
+    </label>
+    <label class="field field-seed">
+      <span>Seed</span>
+      <span class="seed-input">
+        <%= f.text_field :seed, value: showcase.seed, inputmode: "numeric", pattern: "\\d*", maxlength: 20,
+                         autocomplete: "off", data: { toolbar_target: "seed" } %>
+        <button type="button" class="dice" title="Random seed" data-action="toolbar#randomSeed">⚄</button>
+      </span>
+    </label>
+    <% { likes: "Likes / movie", reviews: "Reviews / movie" }.each do |name, label| %>
+      <label class="field field-range" data-controller="range">
+        <span><%= label %></span>
+        <span class="range-pair">
+          <input type="range" min="0" max="10" step="0.1" value="<%= showcase.public_send(name) %>"
+                 data-range-target="slider" data-action="input->range#fromSlider">
+          <%= f.number_field name, value: showcase.public_send(name), min: 0, max: 10, step: 0.1,
+                             data: { range_target: "number", action: "input->range#fromNumber" } %>
+        </span>
+      </label>
+    <% end %>
+    <fieldset class="field view-switch">
+      <span>View</span>
+      <span class="segmented">
+        <% %w[table gallery].each do |view| %>
+          <label>
+            <%= f.radio_button :view, view, checked: showcase.view == view %>
+            <span><%= view.capitalize %></span>
+          </label>
+        <% end %>
+      </span>
+    </fieldset>
+  <% end %>
+</header>

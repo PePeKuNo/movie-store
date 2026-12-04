@@ -1,0 +1,20 @@
+<div class="cards">
+  <% movies.each do |movie| %>
+    <article class="card">
+      <%= render "trailer", movie: %>
+      <div class="card-body">
+        <div class="card-meta"><span class="num">#<%= movie.index %></span>
+          <span><%= movie.year %></span>
+          <span class="genre genre-<%= movie.genre_id %>"><%= movie.genre %></span></div>
+        <h3 class="card-title"><%= movie.title %></h3>
+        <p class="actors"><%= movie.actors.join(", ") %></p>
+        <p class="plot"><%= movie.plot %></p>
+        <details class="card-extra">
+          <summary>♥ Likes &amp; reviews</summary>
+          <p class="likes">♥ <%= movie.likes %></p>
+          <%= render "reviews", movie: %>
+        </details>
+      </div>
+    </article>
+  <% end %>
+</div>

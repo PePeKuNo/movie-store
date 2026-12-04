@@ -1,0 +1,8 @@
+{
+  "name": "reelhouse-demo",
+  "private": true,
+  "type": "module",
+  "description": "Records the submission demo video of the app with Playwright",
+  "scripts": { "record": "node record.mjs" },
+  "dependencies": { "playwright-core": "1.65.2" }
+}

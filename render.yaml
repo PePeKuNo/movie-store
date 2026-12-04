@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: reelhouse
+    runtime: docker
+    plan: free
+    healthCheckPath: /up
+    envVars:
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      - key: WEB_CONCURRENCY
+        value: "0"
+      # Free plan has 0.1 CPU: render 480p with a cheaper encoder (S-01 in docs/pipeline).
+      - key: TRAILER_WIDTH
+        value: "480"
+      - key: TRAILER_PRESET
+        value: superfast
+      - key: TRAILER_THREADS
+        value: "1"

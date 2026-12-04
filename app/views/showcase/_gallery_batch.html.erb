@@ -1,0 +1,4 @@
+<%= turbo_frame_tag "batch-#{showcase.page}", class: "batch" do %>
+  <%= render "gallery_cards", movies: %>
+  <%= gallery_batch_frame(showcase.with(page: showcase.page + 1)) %>
+<% end %>

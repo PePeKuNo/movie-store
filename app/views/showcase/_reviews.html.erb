@@ -1,0 +1,13 @@
+<% if movie.reviews.empty? %>
+  <p class="no-reviews">No reviews yet.</p>
+<% else %>
+  <ul class="reviews">
+    <% movie.reviews.each do |review| %>
+      <li class="review review-<%= Review.tone(review.score) %>">
+        <div class="review-head"><span class="score"><%= review.score %>/10</span>
+          <strong><%= review.critic %></strong> · <em><%= review.outlet %></em></div>
+        <p><%= review.text %></p>
+      </li>
+    <% end %>
+  </ul>
+<% end %>
