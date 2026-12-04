@@ -16,7 +16,11 @@ class TrailerRenderer
   H = (W * 9 / 16) / 2 * 2
   K = W / 640.0
   PRESET = ENV.fetch("TRAILER_PRESET", "veryfast")
+  # ffmpeg sizes decoder, filter and encoder thread pools by the host's cores, not the container's
+  # share; on a 512 MB plan that runs out of memory, so cap every pool.
   THREADS = ENV["TRAILER_THREADS"]&.then { [ "-threads", it ] } || []
+  GLOBAL_THREADS = ENV["TRAILER_THREADS"]&.then { [ "-filter_threads", it, "-filter_complex_threads", it ] } || []
+  SLOTS = SizedQueue.new(ENV.fetch("TRAILER_CONCURRENCY", "4").to_i.clamp(1, 16))
   FPS = TrailerRecipe::FPS
   MAX_TEXT_WIDTH = 580 * K
   # Average glyph width / font size, measured per font; used to wrap long titles.
@@ -65,10 +69,12 @@ class TrailerRenderer
     File.open(CACHE.join("#{@recipe.digest}-#{W}.#{ext}.lock"), File::CREAT | File::RDWR) do |lock|
       lock.flock(File::LOCK_EX)
       unless path.exist?
-        Dir.mktmpdir("trailer") do |dir|
-          out = File.join(dir, "out.#{ext}")
-          yield out, dir
-          FileUtils.mv(out, path)
+        render_slot do
+          Dir.mktmpdir("trailer") do |dir|
+            out = File.join(dir, "out.#{ext}")
+            yield out, dir
+            FileUtils.mv(out, path)
+          end
         end
       end
     end
@@ -94,8 +100,18 @@ class TrailerRenderer
     ffmpeg(dir, *inputs, "-filter_complex", graph.join(";"), "-map", "[v]", "-frames:v", "1", "-q:v", "3", out)
   end
 
+  # Each ffmpeg run holds 50–120 MB; TRAILER_CONCURRENCY keeps a small plan within its memory.
+  def render_slot
+    SLOTS.push(true)
+    begin
+      yield
+    ensure
+      SLOTS.pop
+    end
+  end
+
   def ffmpeg(dir, *args)
-    command = [ "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-nostdin", *args ]
+    command = [ "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-nostdin", *GLOBAL_THREADS, *args ]
     stdout, status = Open3.capture2e(*command, chdir: dir)
     raise Error, "ffmpeg failed (#{status}): #{stdout.lines.last(8).join}" unless status.success?
   end
@@ -120,9 +136,9 @@ class TrailerRenderer
     shot = segment.shot
     if at
       last_frame = TrailerRecipe.clips.find { it["file"] == shot.clip }.to_h.fetch("duration", 4.0).to_f - 0.15
-      [ "-ss", [ shot.start + at * shot.speed, last_frame ].min.round(3).to_s, "-t", "0.5", "-i", CLIPS.join(shot.clip).to_s ]
+      [ *THREADS, "-ss", [ shot.start + at * shot.speed, last_frame ].min.round(3).to_s, "-t", "0.5", "-i", CLIPS.join(shot.clip).to_s ]
     else
-      [ "-ss", shot.start.to_s, "-t", (segment.duration * shot.speed + 0.3).round(3).to_s, "-i", CLIPS.join(shot.clip).to_s ]
+      [ *THREADS, "-ss", shot.start.to_s, "-t", (segment.duration * shot.speed + 0.3).round(3).to_s, "-i", CLIPS.join(shot.clip).to_s ]
     end
   end
 

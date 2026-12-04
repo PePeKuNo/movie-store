@@ -16,3 +16,5 @@ services:
         value: superfast
       - key: TRAILER_THREADS
         value: "1"
+      - key: TRAILER_CONCURRENCY
+        value: "1"
