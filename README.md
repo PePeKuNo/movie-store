@@ -3,7 +3,7 @@
 An Itransition Task #5 (Ruby) app. It generates a storefront of fake movies with trailers,
 all derived from a seed, and keeps nothing in a database.
 
-**Live:** [ЗАПОЛНИТЬ: ссылка на деплой]
+**Live:** https://reelhouse-pdy2.onrender.com (free plan: the first visit wakes the server in about a minute, a new trailer takes 15–30 s, then it is cached)
 
 ## What it does
 
