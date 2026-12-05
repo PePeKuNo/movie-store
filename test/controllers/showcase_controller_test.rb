@@ -27,4 +27,18 @@ class ShowcaseControllerTest < ActionDispatch::IntegrationTest
   ensure
     TrailerRenderer.instance_variable_set(:@available, nil)
   end
+
+  test "export streams a zip of the page's trailers named after the movies" do
+    skip "needs ffmpeg and the clip pack" unless TrailerRenderer.ready?
+    get export_path(region: "uk", seed: 8, page: 2)
+    assert_response :success
+    assert_equal "application/zip", response.media_type
+    zip = Rails.root.join("tmp/export-test.zip").tap { it.binwrite(response.body) }
+    names, = Open3.capture2("zipinfo", "-1", zip.to_s)
+    titles = Catalog.new(ShowcaseParams.parse(region: "uk", seed: "8", page: "2")).movies.map(&:title)
+    assert_equal 20, names.lines.size
+    assert_equal titles.first.delete("/\\:*?\"<>|"), names.lines.first.chomp.delete_suffix(".mp4")
+  ensure
+    zip&.delete if zip&.exist?
+  end
 end

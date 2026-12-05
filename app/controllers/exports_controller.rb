@@ -1,32 +1,31 @@
 class ExportsController < ApplicationController
-  PARALLEL_RENDERS = 4
-
+  # Streamed entry by entry: a page of trailers takes minutes on a small server, longer than
+  # proxies such as Cloudflare wait for the first byte of a response.
   def show
     showcase = ShowcaseParams.parse(params.permit(:region, :seed, :page))
     movies = Catalog.new(showcase).movies
-    send_data zip(movies), type: "application/zip",
-              filename: "trailers-#{showcase.region}-#{showcase.seed}-page-#{showcase.page}.zip"
-  rescue TrailerRenderer::Error => e
-    render plain: "Export unavailable: #{e.message}", status: :service_unavailable
+    return render plain: "Export unavailable: trailers cannot be rendered here", status: :service_unavailable unless TrailerRenderer.ready?
+
+    names = Hash.new(0)
+    zip_kit_stream(filename: "trailers-#{showcase.region}-#{showcase.seed}-page-#{showcase.page}.zip") do |zip|
+      movies.each_slice(TrailerRenderer.parallel_renders) do |batch|
+        render_batch(batch).each do |movie, path|
+          zip.write_stored_file(unique_name(movie.title, names)) do |sink|
+            File.open(path, "rb") { IO.copy_stream(it, sink) }
+          end
+        end
+      end
+    end
   end
 
   private
 
-  def zip(movies)
-    renderers = movies.map { TrailerRenderer.new(TrailerRecipe.for(it)) }
-    paths = renderers.each_slice(PARALLEL_RENDERS).flat_map { render_batch(it) }
-    names = Hash.new(0)
-    Zip::OutputStream.write_buffer do |zip|
-      movies.zip(paths).each do |movie, path|
-        zip.put_next_entry(unique_name(movie.title, names))
-        zip.write(File.binread(path))
-      end
-    end.string
-  end
-
-  def render_batch(renderers)
-    threads = renderers.map { |r| Thread.new { Rails.application.executor.wrap { r.mp4_path } } }
-    ActiveSupport::Dependencies.interlock.permit_concurrent_loads { threads.map(&:value) }
+  def render_batch(movies)
+    threads = movies.map do |movie|
+      Thread.new { Rails.application.executor.wrap { TrailerRenderer.new(TrailerRecipe.for(movie)).mp4_path } }
+    end
+    paths = ActiveSupport::Dependencies.interlock.permit_concurrent_loads { threads.map(&:value) }
+    movies.zip(paths)
   end
 
   def unique_name(title, names)

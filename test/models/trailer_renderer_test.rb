@@ -26,4 +26,13 @@ class TrailerRendererTest < ActiveSupport::TestCase
     path = @renderer.poster_path
     assert_equal [ "#{TrailerRenderer::W},#{TrailerRenderer::H}" ], probe(path, "stream=width,height")
   end
+
+  test "a page request gets Busy instead of queueing when the render queue is full" do
+    TrailerRenderer::QUEUE[:size] = TrailerRenderer::MAX_QUEUED
+    fresh = TrailerRecipe.for(Catalog.movie(ShowcaseParams.parse(region: "en-US", seed: "31"), 5))
+    FileUtils.rm_f(Dir[TrailerRenderer::CACHE.join("#{fresh.digest}*")])
+    assert_raises(TrailerRenderer::Busy) { TrailerRenderer.new(fresh, patient: false).poster_path }
+  ensure
+    TrailerRenderer::QUEUE[:size] = 0
+  end
 end

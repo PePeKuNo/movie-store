@@ -1,5 +1,10 @@
 import { Controller } from "@hotwired/stimulus"
 
+// The server answers 503 while its render queue is full; such requests are simply retried.
+const retryDelay = () => 3000 + Math.random() * 2000
+const MAX_RETRIES = 60
+const retryUrl = (url, attempt) => `${url}${url.includes("?") ? "&" : "?"}retry=${attempt}`
+
 export default class extends Controller {
   static targets = ["poster", "status"]
   static values = { src: String, warmOnVisible: Boolean }
@@ -16,6 +21,8 @@ export default class extends Controller {
 
   disconnect() {
     clearInterval(this.timer)
+    clearTimeout(this.posterTimer)
+    clearTimeout(this.videoTimer)
     this.observer?.disconnect()
   }
 
@@ -27,7 +34,11 @@ export default class extends Controller {
   }
 
   posterFailed() {
-    this.element.classList.add("no-poster")
+    this.posterRetries = (this.posterRetries || 0) + 1
+    if (this.posterRetries > MAX_RETRIES) return this.element.classList.add("no-poster")
+    const poster = this.posterTarget
+    const src = poster.getAttribute("src").replace(/[?&]retry=\d+$/, "")
+    this.posterTimer = setTimeout(() => { poster.src = retryUrl(src, this.posterRetries) }, retryDelay())
   }
 
   play(event) {
@@ -49,7 +60,12 @@ export default class extends Controller {
       this.element.classList.remove("is-loading")
       this.statusTarget.textContent = ""
     }, { once: true })
+    let videoRetries = 0
     video.addEventListener("error", () => {
+      if (++videoRetries <= MAX_RETRIES) {
+        this.videoTimer = setTimeout(() => { video.src = retryUrl(this.srcValue, videoRetries) }, retryDelay())
+        return
+      }
       clearInterval(this.timer)
       this.element.classList.remove("is-loading")
       this.element.classList.add("is-error")

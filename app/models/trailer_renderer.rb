@@ -20,7 +20,15 @@ class TrailerRenderer
   # share; on a 512 MB plan that runs out of memory, so cap every pool.
   THREADS = ENV["TRAILER_THREADS"]&.then { [ "-threads", it ] } || []
   GLOBAL_THREADS = ENV["TRAILER_THREADS"]&.then { [ "-filter_threads", it, "-filter_complex_threads", it ] } || []
+  NICE = File.executable?("/usr/bin/nice") ? %w[/usr/bin/nice -n 19] : []
   SLOTS = SizedQueue.new(ENV.fetch("TRAILER_CONCURRENCY", "4").to_i.clamp(1, 16))
+  # Impatient callers (page requests) get Busy instead of queueing past this, so waiting renders
+  # never hold every web server thread.
+  MAX_QUEUED = ENV.fetch("TRAILER_QUEUE", "64").to_i
+  QUEUE = { size: 0 }
+  QUEUE_LOCK = Mutex.new
+
+  class Busy < Error; end
   FPS = TrailerRecipe::FPS
   MAX_TEXT_WIDTH = 580 * K
   # Average glyph width / font size, measured per font; used to wrap long titles.
@@ -41,8 +49,17 @@ class TrailerRenderer
     @available = system("ffmpeg", "-version", out: File::NULL, err: File::NULL)
   end
 
-  def initialize(recipe)
+  def initialize(recipe, patient: true)
     @recipe = recipe
+    @patient = patient
+  end
+
+  def self.ready?
+    available? && TrailerRecipe.clips.any?
+  end
+
+  def self.parallel_renders
+    SLOTS.max
   end
 
   def self.public_url(path)
@@ -82,7 +99,7 @@ class TrailerRenderer
   end
 
   def render_video(out, dir)
-    Soundtrack.new(@recipe).write(File.join(dir, "score.wav"))
+    in_background_process { Soundtrack.new(@recipe).write(File.join(dir, "score.wav")) }
     inputs, chains = segment_chains(@recipe.segments, dir)
     graph = chains + [ joined(@recipe.segments.size), "[joined]#{post(@recipe.duration)}[v]" ]
     ffmpeg(dir, *inputs, "-i", "score.wav", "-filter_complex", graph.join(";"),
@@ -102,16 +119,40 @@ class TrailerRenderer
 
   # Each ffmpeg run holds 50–120 MB; TRAILER_CONCURRENCY keeps a small plan within its memory.
   def render_slot
-    SLOTS.push(true)
+    QUEUE_LOCK.synchronize do
+      raise Busy, "render queue is full" if !@patient && QUEUE[:size] >= MAX_QUEUED
+      QUEUE[:size] += 1
+    end
     begin
-      yield
+      SLOTS.push(true)
+      begin
+        yield
+      ensure
+        SLOTS.pop
+      end
     ensure
-      SLOTS.pop
+      QUEUE_LOCK.synchronize { QUEUE[:size] -= 1 }
     end
   end
 
+  # The synthesis is seconds of pure Ruby on a 0.1 CPU plan; in a niced child it cannot starve
+  # the web server's threads.
+  def in_background_process
+    return yield unless Process.respond_to?(:fork) && NICE.any?
+
+    pid = fork do
+      Process.setpriority(Process::PRIO_PROCESS, 0, 19)
+      yield
+      exit!(0)
+    rescue Exception # rubocop:disable Lint/RescueException
+      exit!(1)
+    end
+    raise Error, "soundtrack synthesis failed" unless Process.wait2(pid).last.success?
+  end
+
   def ffmpeg(dir, *args)
-    command = [ "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-nostdin", *GLOBAL_THREADS, *args ]
+    # Lowest CPU priority, so the web server still answers health checks on a 0.1 CPU plan.
+    command = [ *NICE, "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-nostdin", *GLOBAL_THREADS, *args ]
     stdout, status = Open3.capture2e(*command, chdir: dir)
     raise Error, "ffmpeg failed (#{status}): #{stdout.lines.first(12).join}" unless status.success?
   end

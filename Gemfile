@@ -46,4 +46,5 @@ end
 
 gem "faker", ">= 3.8"
 gem "wavefile", ">= 1.1"
-gem "rubyzip", ">= 3.7"
+
+gem "zip_kit", ">= 6.4"
