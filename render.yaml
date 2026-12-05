@@ -23,3 +23,6 @@ services:
         value: "1"
       - key: TRAILER_QUEUE
         value: "4"
+      # Thruster cuts a response after 30 s by default; a streamed page of trailers takes minutes.
+      - key: HTTP_WRITE_TIMEOUT
+        value: "1200"
