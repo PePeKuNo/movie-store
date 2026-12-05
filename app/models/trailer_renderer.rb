@@ -113,7 +113,7 @@ class TrailerRenderer
   def ffmpeg(dir, *args)
     command = [ "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-nostdin", *GLOBAL_THREADS, *args ]
     stdout, status = Open3.capture2e(*command, chdir: dir)
-    raise Error, "ffmpeg failed (#{status}): #{stdout.lines.last(8).join}" unless status.success?
+    raise Error, "ffmpeg failed (#{status}): #{stdout.lines.first(12).join}" unless status.success?
   end
 
   def segment_chains(segments, dir, at: nil)
@@ -127,7 +127,8 @@ class TrailerRenderer
           "color=c=0x060608:s=#{W}x#{H}:r=#{FPS}:d=#{at ? 0.25 : segment.duration},format=yuv420p,#{timeline(at)}"
         end
       texts = segment.texts.flat_map { text_filters(it, segment, dir, "#{i}") }
-      [ source, *texts, "setsar=1,format=yuv420p" ].join(",") + "[s#{i}]"
+      # ffmpeg 7 (the Docker image's) leaves setpts output without a frame rate, and xfade needs one.
+      [ source, *texts, ("fps=#{FPS}" unless at), "setsar=1,format=yuv420p" ].compact.join(",") + "[s#{i}]"
     end
     [ inputs, chains ]
   end
